@@ -1,0 +1,48 @@
+{% extends 'store/main.html' %} 
+{% load static %} 
+{% block content %}
+<br>
+<form  method="GET" class="input-group shadow-sm">
+    <input type="text" name="q"     class="form-control rounded-start-pill" placeholder="Search products..." value="{{ query|default:'' }}">
+    <button class="btn btn-primary rounded-end-pill" type="submit">🔍 Search</button>
+</form>
+<hr>
+<br>
+<div class="mb-4">
+  <a href="{% url 'store' %}" class="btn btn-outline-dark btn-sm me-2">
+    All
+  </a>
+
+  {% for category in categorys %}
+    <a href="{% url 'products_by_category' category.slug %}"
+       class="btn btn-outline-primary btn-sm me-2">
+      {{ category.name }}
+    </a>
+  {% endfor %}
+</div>
+<hr>
+
+<div class="row">
+  {% for product in products %}
+  <div class="col-lg-4">
+    <div class="box-element product align-items-center">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <img src="/static/images/products/mypassport.jpeg" alt="No image">
+        {% endif %}
+			<div class="box-element product">
+				
+				<h6><strong>{{ product.name }}</strong></h6>
+				<hr>
+                <br>
+				<button data-product="{{ product.id }}" data-action="add" class="btn btn-outline-secondary add-btn update-cart" >Add to Cart</button>
+				<a class="btn btn-outline-success" href="#">View</a>
+				<h4 style="float: right;"><strong>TK:{{ product.price }}</strong></h4>
+
+			</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock content %}

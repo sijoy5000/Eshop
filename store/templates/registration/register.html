@@ -1,0 +1,17 @@
+{% extends 'store/main.html' %}
+{% block title %}Register an Account{% endblock %}
+ {% load static %}
+ {% block content %} 
+<div class="min-vh-100 d-flex align-items-center justify-content-center">
+
+ <form method="POST" class="shadow-sm p-4 bg-white rounded">
+     {% csrf_token %} 
+     	{{form}}
+ <br>
+<button type="submit" class="btn btn-primary">Register</button>
+</form>
+</div>
+
+
+
+ {% endblock content %}

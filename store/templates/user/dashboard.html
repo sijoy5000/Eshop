@@ -1,0 +1,94 @@
+{% extends 'store/main.html' %} {% load static %} {% block content %}
+
+<div class="container md-6">
+  <!-- Header Row -->
+</div>
+<div class="container">
+  <div class="row">
+    <!-- Table 1 -->
+    <div class="col-md-6 mb-3">
+      <h3 class="mb-4">My Orders</h3>
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Order ID</th>
+            <th>Transaction</th>
+            <th>Total Price</th>
+            <th>Paid</th>
+            <th>Shipped</th>
+            <th>Date Ordered</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %} {% if order.complete %}
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.transaction_id }}</td>
+            <td>${{ order.total_price }}</td>
+            <td>{% if order.paid %}Yes{% else %}No{% endif %}</td>
+            <td>{% if order.shipped %}Yes{% else %}No{% endif %}</td>
+            <td>{{ order.date_ordered }}</td>
+          </tr>
+          {% endif %} {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 2 -->
+    <div class="col-md-6 mb-3">
+      <h3 class="mb-4">My Orders shipping address:</h3>
+
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Order Id</th>
+            <th>Address</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Zip</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for shipping in shippings %}
+          <tr>
+            <td>{{ shipping.order.id }}</td>
+            <td>{{ shipping.address }}</td>
+            <td>{{ shipping.city }}</td>
+            <td>{{ shipping.state }}</td>
+            <td>{{ shipping.zipcode }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<br />
+<div class="d-flex justify-content-center">
+  <div class="box">
+    <h4 class="mb-4">Order Items</h4>
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Item ID</th>
+          <th>Order Id</th>
+          <th>Product</th>
+          <th>Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in ordersItems %}
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.order }}</td>
+          <td>{{ item.product }}</td>
+          <td>{{ item.quantity }}</td>
+        </tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock content %}
